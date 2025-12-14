@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZeroWaste Crew – Eat smart, waste less.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Tailwind config with your logo colours -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brandGreen: '#2f7d32',   // logo green
+          brandBlue: '#1c7bb8',    // logo blue
+          brandGrey: '#808080',    // bin grey
+          brandCream: '#f6f1e8'    // light background
+        }
+      }
+    }
+  };
+</script>
+
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 600ms ease-out, transform 600ms ease-out;
+    }
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes emoji-burst {
+      0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+      40% { opacity: 1; transform: translateY(-5px) scale(1.05); }
+      100% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+    }
+    .emoji-burst {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.9rem;
+      font-size: 1.4rem;
+      animation: emoji-burst 700ms ease-out forwards;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-brandCream text-brandGreen">
+
+  <!-- Scroll progress bar (used after quiz) -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-brandGreen/80 w-0 z-30"></div>
+
+  <!-- Navbar -->
+  <header class="border-b border-brandGreen/20 bg-brandCream/90 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="ZeroWaste Crew logo" class="w-9 h-9 rounded-full object-contain" />
+        <div class="leading-tight">
+          <p class="font-bold text-sm uppercase tracking-wide">ZeroWaste Crew</p>
+          <p class="text-xs text-brandGreen/70">Eat smart, waste less.</p>
+        </div>
+      </div>
+      <nav class="hidden sm:flex gap-6 text-sm text-brandGreen/80">
+        <a href="#why" class="hover:text-brandGreen font-medium">Why</a>
+        <a href="#action" class="hover:text-brandGreen font-medium">Actions</a>
+        <a href="#companies" class="hover:text-brandGreen font-medium">Companies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 pb-20">
+
+    <!-- FULL-SCREEN QUIZ FIRST -->
+    <section id="quiz-section" class="min-h-[calc(100vh-64px)] flex flex-col justify-center py-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-6">
+          <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-brandGreen/70 mb-1">
+            ZeroWaste Crew · UN SDGs – Food Waste
+          </p>
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">
+            Food Waste Awareness Quiz
+          </h1>
+          <p class="text-sm md:text-base text-brandGreen/80">
+            10 quick questions, 4 options each. Your answers light up instantly –
+            then we’ll show you how to <strong>eat smart and waste less</strong>.
+          </p>
+        </div>
+
+        <div id="quiz-questions" class="space-y-4">
+          <!-- Each question card -->
+          <!-- Q1 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              1. Roughly what fraction of all food produced worldwide is never eaten?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option text-left rounded-xl border border-brandGreen/20 px-3 py-2"
+                      data-correct="false">
+                About 1 in 10 (10%)
+              </button>
+              <button type="button" class="answer-option text-left rounded-xl border border-brandGreen/20 px-3 py-2"
+                      data-correct="true">
+                About 1 in 3 (33%)
+              </button>
+              <button type="button" class="answer-option text-left rounded-xl border border-brandGreen/20 px-3 py-2"
+                      data-correct="false">
+                About 1 in 2 (50%)
+              </button>
+              <button type="button" class="answer-option text-left rounded-xl border border-brandGreen/20 px-3 py-2"
+                      data-correct="false">
+                Less than 1 in 20 (5%)
+              </button>
+            </div>
+          </article>
+
+          <!-- Q2 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              2. Which label usually means the food can still be safe after the date
+              if it looks, smells and tastes fine?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                “Use by”
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                “Best before”
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                “Sell by”
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                “Display until”
+              </button>
+            </div>
+          </article>
+
+          <!-- Q3 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              3. You have bananas that are turning brown. What is the most
+              food-waste-friendly option?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Throw them away as soon as they have brown spots
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                Freeze them sliced for smoothies or banana bread
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Leave them on the counter until they turn black
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Put them in the fridge unwrapped and ignore them
+              </button>
+            </div>
+          </article>
+
+          <!-- Q4 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              4. Which type of food generally has the highest climate impact if it’s wasted?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                Beef and lamb
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Root vegetables like carrots
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Potatoes and pasta
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Apples and pears
+              </button>
+            </div>
+          </article>
+
+          <!-- Q5 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              5. What is a smart way to store bread so it lasts longer and creates less waste?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Keep it on the counter in a warm place
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Store it in the fridge uncovered
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                Freeze it sliced and defrost only what you need
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Leave the bag open so it dries out faster
+              </button>
+            </div>
+          </article>
+
+          <!-- Q6 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              6. True or false: you should always throw food away on the “best before” date,
+              even if it still looks and smells fine.
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                True – the date always means it is unsafe
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                False – it often only means the quality may slowly decline
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Only true for canned food
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Only true if it is frozen food
+              </button>
+            </div>
+          </article>
+
+          <!-- Q7 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              7. Which habit helps the most to avoid buying more food than you need?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Going shopping when you are very hungry
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                Checking your fridge and making a list first
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Always buying the biggest packs “just in case”
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Ignoring dates and labels completely
+              </button>
+            </div>
+          </article>
+
+          <!-- Q8 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              8. How can you help leafy greens like lettuce stay fresh for longer?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                Store them in a container with a dry paper towel in the fridge
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Leave them unwrapped on the counter in the sun
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Soak them in water and keep them there for days
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Freeze them in big wet clumps
+              </button>
+            </div>
+          </article>
+
+          <!-- Q9 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              9. You cooked a meal and stored leftovers in the fridge. When is it usually safest to eat them?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                After 7–10 days, as long as there is no smell
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                Within 2–3 days, if stored properly and reheated well
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Only on the same day – never later
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Anytime within a month if you keep opening the container
+              </button>
+            </div>
+          </article>
+
+          <!-- Q10 -->
+          <article class="quiz-question relative rounded-2xl bg-white/90 border border-brandGreen/20 p-4 space-y-3">
+            <p class="font-medium text-sm md:text-base">
+              10. Which simple action directly supports SDG 12 on Responsible Consumption?
+            </p>
+            <div class="grid gap-2 text-sm">
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="true">
+                Planning meals and using leftovers before buying more food
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Throwing away food as soon as it reaches the “best before” date
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Buying much more food than needed because it is on sale
+              </button>
+              <button type="button" class="answer-option rounded-xl border border-brandGreen/20 px-3 py-2 text-left"
+                      data-correct="false">
+                Ignoring what is already at home when shopping
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quiz summary -->
+        <div id="quiz-summary"
+             class="mt-6 hidden rounded-2xl border border-brandGreen/20 bg-white/95 p-4 text-sm md:text-base text-center">
+        </div>
+      </div>
+    </section>
+
+    <!-- REST OF LANDING PAGE (HIDDEN UNTIL QUIZ COMPLETED) -->
+    <div id="info-sections" class="hidden space-y-20 mt-16">
+      <!-- Hero / Info -->
+      <section class="grid md:grid-cols-2 gap-10 items-center fade-up" data-animate>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-brandGreen/70 mb-2">
+            Student Group – UN SDGs · Food Waste
+          </p>
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
+            Eat smart, <span class="text-brandBlue">waste less</span>.
+          </h2>
+          <p class="text-brandGreen/80 mb-6 text-sm md:text-base">
+            The ZeroWaste Crew is a student team raising awareness around food waste.
+            We turn quiz knowledge into kitchen habits that save food, money and our
+            shared planet.
+          </p>
+          <ul class="text-sm md:text-base text-brandGreen/85 space-y-1.5 list-disc list-inside">
+            <li>Understand why food waste drives climate change.</li>
+            <li>Learn easy storage tricks for common foods.</li>
+            <li>Discover companies that care about wasting less.</li>
+          </ul>
+        </div>
+        <div class="relative">
+          <div class="rounded-3xl border border-brandGreen/20 bg-white/80 p-5 shadow-xl">
+            <div class="flex justify-between text-[11px] text-brandGreen/70 mb-3">
+              <span>Saving just one meal:</span>
+              <span class="font-mono">Impact snapshot</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center text-xs md:text-sm">
+              <div class="rounded-2xl bg-brandCream border border-brandGreen/20 p-3">
+                <div class="text-[10px] uppercase tracking-wide text-brandGreen/60">CO₂ saved</div>
+                <div class="text-xl font-bold text-brandGreen mt-1">≈ 2 kg</div>
+                <div class="text-[10px] text-brandGreen/60 mt-1">about 8 km by car</div>
+              </div>
+              <div class="rounded-2xl bg-brandCream border border-brandGreen/20 p-3">
+                <div class="text-[10px] uppercase tracking-wide text-brandGreen/60">Water saved</div>
+                <div class="text-xl font-bold text-brandBlue mt-1">≈ 1,000 L</div>
+                <div class="text-[10px] text-brandGreen/60 mt-1">from farm to fork</div>
+              </div>
+              <div class="rounded-2xl bg-brandCream border border-brandGreen/20 p-3">
+                <div class="text-[10px] uppercase tracking-wide text-brandGreen/60">Money saved</div>
+                <div class="text-xl font-bold text-amber-600 mt-1">€3–€5</div>
+                <div class="text-[10px] text-brandGreen/60 mt-1">per avoided meal</div>
+              </div>
+            </div>
+            <p class="mt-4 text-[11px] text-brandGreen/70">
+              Small changes in your fridge and freezer support
+              <span class="text-brandGreen font-semibold">SDG 12: Responsible Consumption &amp; Production</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why it matters -->
+      <section id="why" class="space-y-6 fade-up" data-animate>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Why food waste matters</h2>
+        <p class="text-brandGreen/80 max-w-3xl text-sm md:text-base">
+          When food is wasted, everything behind it is wasted too: water, soil, energy, time
+          and labour. Rotting food also releases methane, a powerful greenhouse gas. If food
+          waste were a country, it would be one of the biggest emitters in the world.
+          Tackling food waste is one of the quickest ways to lower our climate impact.
+        </p>
+        <div class="grid md:grid-cols-3 gap-5 text-sm">
+          <div class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4">
+            <div class="text-3xl mb-2">🌍</div>
+            <h3 class="font-semibold mb-1">Climate</h3>
+            <p class="text-brandGreen/80">
+              Less food in landfills means less methane in the atmosphere. Every saved meal
+              shrinks your personal footprint.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4">
+            <div class="text-3xl mb-2">💶</div>
+            <h3 class="font-semibold mb-1">Money</h3>
+            <p class="text-brandGreen/80">
+              Households throw away hundreds of euros per year in edible food. Planning and
+              using leftovers keeps that money in your pocket.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4">
+            <div class="text-3xl mb-2">🤝</div>
+            <h3 class="font-semibold mb-1">Fairness</h3>
+            <p class="text-brandGreen/80">
+              While good food ends up in bins, many people struggle to afford basics.
+              Wasting less is a simple, daily act of respect and solidarity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section id="action" class="space-y-6 fade-up" data-animate>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">3 habits the ZeroWaste Crew recommends</h2>
+        <ol class="grid md:grid-cols-3 gap-5 text-sm list-decimal list-inside">
+          <li class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4">
+            <h3 class="font-semibold mb-1">Plan a leftovers night</h3>
+            <p class="text-brandGreen/80">
+              Once a week, cook only with what you already have. Stir-fries, soups, curries
+              and pasta dishes are perfect for random ingredients.
+            </p>
+          </li>
+          <li class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4">
+            <h3 class="font-semibold mb-1">Create a “Use Me First” spot</h3>
+            <p class="text-brandGreen/80">
+              Reserve a box or shelf in your fridge for food that needs to be eaten soon.
+              Check it before you snack or cook.
+            </p>
+          </li>
+          <li class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4">
+            <h3 class="font-semibold mb-1">Respect the labels</h3>
+            <p class="text-brandGreen/80">
+              “Best before” is about quality, “use by” is about safety. Trust your senses
+              for “best before” foods and avoid binning good food too early.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Companies / Advertisement section -->
+      <section id="companies" class="space-y-6 fade-up" data-animate>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Companies that care about food waste</h2>
+        <p class="text-sm md:text-base text-brandGreen/80 max-w-3xl">
+          We’re not alone. These organisations help prevent food from being wasted through
+          smart technology, redistribution and better planning. This section can highlight
+          local partners, sponsors or inspiring examples.
+        </p>
+        <div class="grid md:grid-cols-3 gap-5 text-sm">
+          <div class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-full bg-brandGreen/10 flex items-center justify-center text-brandGreen text-xl">
+              🥕
+            </div>
+            <h3 class="font-semibold">Too Good To Go (example)</h3>
+            <p class="text-brandGreen/80">
+              An app that lets you buy unsold food from restaurants and shops at a
+              discount, saving meals from the bin.
+            </p>
+            <p class="text-[11px] text-brandGreen/60 italic">
+              Replace with your own partner or local initiative.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-full bg-brandBlue/10 flex items-center justify-center text-brandBlue text-xl">
+              🧺
+            </div>
+            <h3 class="font-semibold">Local food bank</h3>
+            <p class="text-brandGreen/80">
+              Many food banks accept surplus food from supermarkets and events,
+              redistributing it to people who need it most.
+            </p>
+            <p class="text-[11px] text-brandGreen/60 italic">
+              Add logo, link and short description of your local food bank.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/80 border border-brandGreen/20 p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-700 text-xl">
+              📱
+            </div>
+            <h3 class="font-semibold">Smart kitchen tools</h3>
+            <p class="text-brandGreen/80">
+              From apps that track expiry dates to smart scales, technology can help you
+              keep an eye on what you have and use it in time.
+            </p>
+            <p class="text-[11px] text-brandGreen/60 italic">
+              Space reserved for sponsors or student-built tools.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-10 border-t border-brandGreen/20 text-xs text-brandGreen/70 flex flex-col gap-2 fade-up" data-animate>
+        <p>
+          ZeroWaste Crew · Student group project on UN SDGs – Food Waste.
+        </p>
+        <p>
+          Eat smart, waste less. Start in your own kitchen today.
+        </p>
+        <p>
+          Student team: <strong>Remzi Cavdar</strong>, <strong>Berkay Stobbink</strong>,
+          <strong>Gaia Pugliese</strong>, <strong>Rinnalak Raksakaew</strong> and <strong>Ohrm</strong>.
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // QUIZ LOGIC: per-question feedback + score + reveal content
+    const questionCards = document.querySelectorAll(".quiz-question");
+    const totalQuestions = questionCards.length;
+    let answeredCount = 0;
+    let correctCount = 0;
+
+    questionCards.forEach(card => {
+      const options = card.querySelectorAll(".answer-option");
+
+      options.forEach(btn => {
+        btn.addEventListener("click", () => {
+          // prevent changing answers
+          if (card.dataset.answered === "true") return;
+
+          card.dataset.answered = "true";
+          answeredCount++;
+
+          const isCorrect = btn.dataset.correct === "true";
+
+          // reset styles for all options
+          options.forEach(o => {
+            o.classList.remove(
+              "bg-brandGreen","bg-emerald-500","bg-red-500",
+              "text-white","border-transparent"
+            );
+          });
+
+          // mark correct and incorrect
+          if (isCorrect) {
+            correctCount++;
+            btn.classList.add("bg-brandGreen","text-white","border-transparent");
+
+            // emoji burst
+            const burst = document.createElement("span");
+            burst.textContent = "🥳🎉";
+            burst.className = "emoji-burst";
+            card.appendChild(burst);
+            setTimeout(() => burst.remove(), 800);
+          } else {
+            btn.classList.add("bg-red-500","text-white","border-transparent");
+            const correctBtn = Array.from(options).find(o => o.dataset.correct === "true");
+            if (correctBtn) {
+              correctBtn.classList.add("bg-brandGreen","text-white","border-transparent");
+            }
+          }
+
+          // check if finished
+          if (answeredCount === totalQuestions) {
+            showQuizSummary();
+          }
+        });
+      });
+    });
+
+    const summaryBox = document.getElementById("quiz-summary");
+    const infoSections = document.getElementById("info-sections");
+
+    function showQuizSummary() {
+      const percentage = Math.round((correctCount / totalQuestions) * 100);
+      let msg = "";
+
+      if (percentage === 100) {
+        msg += `<p class="mb-2"><span class="font-semibold text-brandGreen">Perfect score! 🥳🎉</span></p>`;
+      } else if (percentage >= 70) {
+        msg += `<p class="mb-2"><span class="font-semibold text-brandGreen">Great job!</span> You really understand food waste.</p>`;
+      } else if (percentage >= 40) {
+        msg += `<p class="mb-2"><span class="font-semibold text-amber-700">Nice start.</span> There’s still plenty to discover.</p>`;
+      } else {
+        msg += `<p class="mb-2"><span class="font-semibold text-red-700">Lots to learn – and that’s okay!</span></p>`;
+      }
+
+      msg += `<p class="mb-3">You answered <strong>${correctCount}</strong> out of <strong>${totalQuestions}</strong> questions correctly (${percentage}%).</p>`;
+      msg += `<p class="mb-4 text-sm text-brandGreen/85">
+                Scroll down with us and see how to turn this knowledge into daily habits,
+                discover simple tips and meet companies fighting food waste.
+              </p>`;
+      msg += `<button id="reveal-btn"
+                     class="inline-flex items-center justify-center gap-1 px-5 py-2.5 rounded-full bg-brandBlue text-brandCream text-sm font-semibold hover:bg-brandBlue/90 transition">
+                Show me how to eat smart &amp; waste less →
+              </button>`;
+
+      summaryBox.innerHTML = msg;
+      summaryBox.classList.remove("hidden");
+
+      // Reveal button: show rest of page and scroll
+      const revealBtn = document.getElementById("reveal-btn");
+      revealBtn.addEventListener("click", () => {
+        infoSections.classList.remove("hidden");
+        // small delay so layout updates before scroll
+        setTimeout(() => {
+          infoSections.scrollIntoView({ behavior: "smooth" });
+        }, 50);
+      });
+    }
+
+    // Scroll progress bar (mainly useful after quiz when page is longer)
+    const progressBar = document.getElementById("scroll-progress");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + "%";
+    });
+
+    // Scroll reveal animations for info sections
+    const animatedSections = document.querySelectorAll("[data-animate]");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    animatedSections.forEach(section => {
+      section.classList.add("fade-up");
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
